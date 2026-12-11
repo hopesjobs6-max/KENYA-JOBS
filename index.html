@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jobs Hopes Kenya — Find & Post Jobs</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    header h1 { font-size: 1.85rem; margin-bottom: 0.4rem; }
+    header p { opacity: 0.92; font-size: 1rem; }
+    .container {
+      max-width: 960px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+    }
+    .tabs {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 0.85rem;
+      border: 2px solid var(--primary);
+      background: #fff;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .search-bar {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .job-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .job-title { font-size: 1.2rem; font-weight: 700; color: var(--primary-dark); }
+    .badge {
+      background: #ccfbf1;
+      color: var(--primary-dark);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .job-meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+    .job-desc {
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      white-space: pre-line;
+    }
+    .apply-box {
+      background: #f1f5f9;
+      padding: 0.65rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .form-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+    .payment-notice {
+      background: #fef3c7;
+      border-left: 4px solid #d97706;
+      padding: 1rem;
+      margin-bottom: 1.25rem;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+    .form-group { margin-bottom: 1rem; }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      font-size: 0.92rem;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .submit-btn {
+      width: 100%;
+      padding: 0.95rem;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .submit-btn:hover { background: var(--primary-dark); }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .status-msg {
+      margin-top: 1rem;
+      font-weight: 600;
+      text-align: center;
+    }
+    .success { color: #15803d; }
+    .error { color: #b91c1c; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Jobs Hopes Kenya</h1>
+    <p>Connecting verified employers with job seekers across Kenya</p>
+  </header>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="tab-btn active" id="tabBrowse" onclick="switchTab('browse')">Browse Jobs</button>
+      <button class="tab-btn" id="tabPost" onclick="switchTab('post')">Post a Job (Employers)</button>
+    </div>
+
+    <div id="browseSection">
+      <input
+        type="text"
+        id="searchInput"
+        class="search-bar"
+        placeholder="Search by job title, company, or town (e.g. Nairobi, Nakuru, Editor)..."
+        oninput="filterJobs()"
+      />
+      <div id="jobsList">Loading available jobs...</div>
+    </div>
+
+    <div id="postSection" class="hidden">
+      <div class="form-card">
+        <div class="payment-notice">
+          <strong>Posting Fee: KES 500 per listing</strong><br />
+          Pay via M-Pesa to <strong>YOUR_MPESA_NUMBER_OR_TILL</strong>, then submit your job details below. Your listing will go live immediately once payment is verified.
+        </div>
+
+        <form id="jobForm">
+          <div class="form-group">
+            <label for="title">Job Title *</label>
+            <input type="text" id="title" required placeholder="e.g. Sales Executive, Accountant, Driver" />
+          </div>
+
+          <div class="form-group">
+            <label for="company_name">Company / Business Name *</label>
+            <input type="text" id="company_name" required placeholder="e.g. Kimaburi Company Limited" />
+          </div>
+
+          <div class="form-group">
+            <label for="location">Town / County *</label>
+            <input type="text" id="location" required placeholder="e.g. Nairobi, Nakuru, Mombasa, Remote" />
+          </div>
+
+          <div class="form-group">
+            <label for="job_type">Job Type *</label>
+            <select id="job_type" required>
+              <option value="Full-time">Full-time</option>
+              <option value="Part-time">Part-time</option>
+              <option value="Contract">Contract</option>
+              <option value="Internship">Internship</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="salary_range">Salary Range (Optional)</label>
+            <input type="text" id="salary_range" placeholder="e.g. KES 35,000 - 50,000" />
+          </div>
+
+          <div class="form-group">
+            <label for="description">Job Description & Requirements *</label>
+            <textarea id="description" required placeholder="Describe key duties, qualifications, and experience required..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="apply_contact">How to Apply (Email, Phone, or Application Link) *</label>
+            <input type="text" id="apply_contact" required placeholder="e.g. hr@company.co.ke or WhatsApp 07XX XXX XXX" />
+          </div>
+
+          <button type="submit" id="submitBtn" class="submit-btn">Submit Job Listing</button>
+          <div id="formStatus" class="status-msg"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://rdgrrpnmpvdegkbpmmgy.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_sy4lNcbzqwe4MlDALKc9vA_kqYBLDLk';
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    let allJobs = [];
+
+    function switchTab(tab) {
+      const browseSection = document.getElementById('browseSection');
+      const postSection = document.getElementById('postSection');
+      const tabBrowse = document.getElementById('tabBrowse');
+      const tabPost = document.getElementById('tabPost');
+
+      if (tab === 'browse') {
+        browseSection.classList.remove('hidden');
+        postSection.classList.add('hidden');
+        tabBrowse.classList.add('active');
+        tabPost.classList.remove('active');
+      } else {
+        browseSection.classList.add('hidden');
+        postSection.classList.remove('hidden');
+        tabBrowse.classList.remove('active');
+        tabPost.classList.add('active');
+      }
+    }
+
+    async function loadJobs() {
+      const listEl = document.getElementById('jobsList');
+      const { data, error } = await db
+        .from('jobs')
+        .select('*')
+        .eq('is_approved', true)
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        listEl.innerHTML = '<p class="error">Error loading jobs: ' + escapeHtml(error.message) + '</p>';
+        return;
+      }
+
+      allJobs = data || [];
+      renderJobs(allJobs);
+    }
+
+    function renderJobs(jobs) {
+      const listEl = document.getElementById('jobsList');
+      if (!jobs.length) {
+        listEl.innerHTML = '<p>No approved jobs posted yet. Check back soon!</p>';
+        return;
+      }
+
+      listEl.innerHTML = jobs.map(function(job) {
+        return '<div class="job-card">' +
+          '<div class="job-header">' +
+            '<div class="job-title">' + escapeHtml(job.title) + '</div>' +
+            '<span class="badge">' + escapeHtml(job.job_type) + '</span>' +
+          '</div>' +
+          '<div class="job-meta">' +
+            '<strong>' + escapeHtml(job.company_name) + '</strong> &bull; ' + escapeHtml(job.location) +
+            (job.salary_range ? ' &bull; ' + escapeHtml(job.salary_range) : '') +
+          '</div>' +
+          '<div class="job-desc">' + escapeHtml(job.description) + '</div>' +
+          '<div class="apply-box">How to Apply: ' + escapeHtml(job.apply_contact) + '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function filterJobs() {
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      const filtered = allJobs.filter(function(job) {
+        return (job.title || '').toLowerCase().includes(query) ||
+          (job.company_name || '').toLowerCase().includes(query) ||
+          (job.location || '').toLowerCase().includes(query) ||
+        (job.description || '').toLowerCase().includes(query);
+      });
+      renderJobs(filtered);
+    }
+
+    document.getElementById('jobForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const status = document.getElementById('formStatus');
+
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+      status.textContent = '';
+      status.className = 'status-msg';
+
+      const newJob = {
+        title: document.getElementById('title').value.trim(),
+        company_name: document.getElementById('company_name').value.trim(),
+        location: document.getElementById('location').value.trim(),
+        job_type: document.getElementById('job_type').value,
+        salary_range: document.getElementById('salary_range').value.trim() || null,
+        description: document.getElementById('description').value.trim(),
+        apply_contact: document.getElementById('apply_contact').value.trim(),
+        is_approved: false
+      };
+
+      const { error } = await db.from('jobs').insert([newJob]);
+
+      btn.disabled = false;
+      btn.textContent = 'Submit Job Listing';
+
+      if (error) {
+        status.textContent = 'Submission failed: ' + error.message;
+        status.classList.add('error');
+      } else {
+        status.textContent = 'Job submitted! Complete your M-Pesa payment and it will go live once verified.';
+        status.classList.add('success');
+        document.getElementById('jobForm').reset();
+      }
+    });
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text || '';
+      return div.innerHTML;
+    }
+
+    loadJobs();
+  </script>
+</body>
+</html>
+
+          
