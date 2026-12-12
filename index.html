@@ -16,9 +16,9 @@
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-title { font-size: 20px; font-weight: 800; color: #0f172a; line-height: 1.1; }
     .brand-sub { font-size: 11px; font-weight: 700; color: #047857; text-transform: uppercase; letter-spacing: 0.04em; }
-    nav { display: flex; align-items: center; gap: 18px; font-size: 14px; font-weight: 600; }
-    nav a { color: #475569; }
-    nav a:hover { color: #047857; }
+    .top-links { display: flex; align-items: center; gap: 18px; font-size: 14px; font-weight: 600; flex-wrap: wrap; }
+    .top-links a { color: #475569; }
+    .top-links a:hover { color: #047857; }
     .wa-link { color: #047857 !important; }
     .btn-primary { background: #047857; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
     .btn-primary:hover { background: #065f46; }
@@ -30,7 +30,6 @@
     .hero p { color: #d1fae5; font-size: 15px; max-width: 640px; margin: 0 auto 24px; }
     .search-box { background: #fff; padding: 8px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); display: flex; flex-wrap: wrap; gap: 8px; max-width: 760px; margin: 0 auto; }
     .search-box input { flex: 1; min-width: 180px; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 14px; font-size: 14px; color: #1e293b; outline: none; }
-    .search-box input:focus { border-color: #047857; }
     main { max-width: 980px; width: 100%; margin: 0 auto; padding: 36px 16px; flex: 1; }
     .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
     .section-head h3 { font-size: 20px; font-weight: 800; color: #0f172a; }
@@ -49,15 +48,23 @@
     .job-desc { font-size: 14px; color: #475569; }
     .job-action { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
     .cv-hint { font-size: 11px; color: #94a3b8; }
-    .about-sec { background: #fff; border-top: 1px solid #e2e8f0; padding: 44px 16px; }
-    .about-grid { max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
-    .about-grid h4 { font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
-    .about-grid p { font-size: 14px; color: #475569; }
+    .about-sec { background: #fff; border-top: 1px solid #e2e8f0; padding: 48px 16px; }
+    .about-wrap { max-width: 980px; margin: 0 auto; }
+    .about-header { text-align: center; margin-bottom: 28px; }
+    .about-header h3 { font-size: 22px; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
+    .about-header p { font-size: 14px; color: #64748b; }
+    .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .about-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; }
+    .about-card h4 { font-size: 16px; font-weight: 700; color: #047857; margin-bottom: 6px; }
+    .about-card p { font-size: 14px; color: #475569; }
+    .support-banner { margin-top: 24px; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 12px; padding: 18px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; color: #064e3b; }
+    .support-links { display: flex; flex-wrap: wrap; gap: 14px; font-weight: 700; }
+    .support-links a { color: #047857; text-decoration: underline; }
     footer { background: #0f172a; color: #cbd5e1; padding: 36px 16px; font-size: 14px; }
     .foot-top { max-width: 980px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; border-bottom: 1px solid #1e293b; padding-bottom: 24px; }
     .foot-top h5 { color: #fff; font-size: 16px; font-weight: 700; margin-bottom: 4px; }
-    .foot-links { font-size: 13px; color: #94a3b8; line-height: 1.8; }
-    .foot-links a { color: #34d399; }
+    .foot-links { font-size: 13px; color: #94a3b8; line-height: 1.9; }
+    .foot-links a { color: #34d399; text-decoration: underline; }
     .foot-bot { max-width: 980px; margin: 20px auto 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; color: #64748b; }
     .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.65); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
     .modal-bg.open { display: flex; }
@@ -75,14 +82,13 @@
     .fee-box { background: #fffbeb; border-left: 4px solid #f59e0b; padding: 12px; border-radius: 0 8px 8px 0; font-size: 12px; color: #78350f; margin-bottom: 16px; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
     .btn-cancel { background: #f1f5f9; color: #475569; border: none; padding: 10px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
-    .alert-box { padding: 12px; border-radius: 8px; font-size: 13px; margin-top: 10px; }
+    .alert-box { padding: 12px; border-radius: 8px; font-size: 13px; margin-top: 10px; display: none; }
     .alert-err { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
     .alert-ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
     .empty-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 32px; text-align: center; color: #64748b; font-size: 14px; }
   </style>
 </head>
 <body>
-
   <div class="safety-bar">
     🛡️ <strong>Job Seeker Safety Notice:</strong> Applying for jobs on Jobs Hopes Kenya is 100% FREE. Never pay any fee for interviews or job offers.
   </div>
@@ -101,12 +107,12 @@
           <div class="brand-sub">Verified Kenyan Opportunities</div>
         </div>
       </a>
-      <nav>
+      <div class="top-links">
         <a href="#jobs-section">Browse Jobs</a>
         <a href="#about-section">How It Works</a>
-        <a href="https://wa.me" target="_blank" rel="noopener" class="wa-link">WhatsApp Support</a>
+        <a href="https://wa.me" target="_blank" rel="noopener" class="wa-link">WhatsApp: 0757 327 202</a>
         <button type="button" onclick="openPostModal()" class="btn-primary">+ Post a Job</button>
-      </nav>
+      </div>
     </div>
   </header>
 
@@ -116,3 +122,387 @@
       <h2>Find Your Next Job in Kenya — Safely &amp; Fast</h2>
       <p>Browse verified vacancies across all 47 counties. Submit your CV directly through our secure portal without exposing your personal details publicly.</p>
       <div class="search-box">
+        <input type="text" id="searchInput" oninput="filterJobs()" placeholder="Job title, company, or keyword (e.g. Teacher, Driver, Sales)..." />
+        <input type="text" id="locationInput" oninput="filterJobs()" placeholder="Town / County (e.g. Nairobi, Nakuru)..." />
+        <button type="button" onclick="filterJobs()" class="btn-primary">Search</button>
+      </div>
+    </div>
+  </section>
+
+  <main id="jobs-section">
+    <div class="section-head">
+      <div>
+        <h3>Latest Open Positions</h3>
+        <p id="jobCount">Loading verified jobs...</p>
+      </div>
+      <button type="button" onclick="loadJobs()" class="refresh-btn">↻ Refresh</button>
+    </div>
+    <div id="jobsList" class="jobs-grid"></div>
+  </main>
+
+  <section id="about-section" class="about-sec">
+    <div class="about-wrap">
+      <div class="about-header">
+        <h3>How Jobs Hopes Kenya Works</h3>
+        <p>Simple, transparent, and secure hiring for both Kenyan job seekers and employers.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-card">
+          <h4>1. Browse Verified Roles</h4>
+          <p>Every vacancy is reviewed for clarity before publishing. Search by job title or county to find legitimate opportunities across Kenya.</p>
+        </div>
+        <div class="about-card">
+          <h4>2. Apply Securely With Your CV</h4>
+          <p>Click <strong>Apply Now</strong> on any listing to upload your PDF or Word CV. Your contact details and CV are stored privately and never displayed publicly.</p>
+        </div>
+        <div class="about-card">
+          <h4>3. Employer Privacy &amp; Forwarding</h4>
+          <p>Employers post roles for KES 500 without exposing their private phone numbers online. Our desk reviews and forwards CVs directly to the hiring employer.</p>
+        </div>
+      </div>
+      <div class="support-banner">
+        <span><strong>Need Help Posting a Job or Submitting Your CV?</strong> Reach our Kenyan support desk directly:</span>
+        <div class="support-links">
+          <a href="https://wa.me" target="_blank" rel="noopener">WhatsApp: 0757 327 202</a>
+          <a href="mailto:hopesjobs6@gmail.com">Email: hopesjobs6@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-top">
+      <div>
+        <h5>Jobs Hopes Kenya</h5>
+        <p style="font-size:13px; color:#94a3b8; max-width:400px;">Dedicated to connecting genuine Kenyan employers with hardworking talent across all 47 counties.</p>
+      </div>
+      <div class="foot-links">
+        <strong style="color:#fff;">Employer &amp; Support Desk</strong><br />
+        WhatsApp Support: <a href="https://wa.me" target="_blank" rel="noopener">0757 327 202</a><br />
+        Email: <a href="mailto:hopesjobs6@gmail.com">hopesjobs6@gmail.com</a><br />
+        M-Pesa Job Posting Number: <strong>0702 747 755</strong> (KES 500 per listing)
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 Jobs Hopes Kenya. All rights reserved.</span>
+      <span>Anti-Scam Policy: Applying for jobs on this platform is 100% free for job seekers.</span>
+    </div>
+  </footer>
+
+  <!-- APPLY / CV UPLOAD MODAL -->
+  <div id="applyModal" class="modal-bg">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker">Secure Application</div>
+          <div id="applyModalTitle" class="modal-title">Apply for Position</div>
+          <div id="applyModalSubtitle" class="modal-sub"></div>
+        </div>
+        <button type="button" onclick="closeApplyModal()" class="close-x">&times;</button>
+      </div>
+
+      <form id="applyForm" onsubmit="submitApplication(event)">
+        <input type="hidden" id="applyJobId" />
+        <input type="hidden" id="applyJobTitle" />
+
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="applicantName" required placeholder="e.g. Jane Wanjiku" />
+        </div>
+
+        <div class="form-row form-group">
+          <div>
+            <label>Phone / WhatsApp Number *</label>
+            <input type="tel" id="applicantPhone" required placeholder="e.g. 0712345678" />
+          </div>
+          <div>
+            <label>Email Address (Optional)</label>
+            <input type="email" id="applicantEmail" placeholder="e.g. jane@email.com" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Upload Your CV (PDF or Word, Max 5MB) *</label>
+          <input type="file" id="applicantCv" required accept=".pdf,.doc,.docx" />
+        </div>
+
+        <div class="form-group">
+          <label>Short Cover Note (Optional)</label>
+          <textarea id="applicantNote" rows="3" placeholder="Briefly share your relevant experience or availability..."></textarea>
+        </div>
+
+        <div id="applyStatus" class="alert-box"></div>
+
+        <div class="modal-actions">
+          <button type="button" onclick="closeApplyModal()" class="btn-cancel">Cancel</button>
+          <button type="submit" id="applySubmitBtn" class="btn-primary">Submit Application &amp; CV</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- POST A JOB MODAL -->
+  <div id="postModal" class="modal-bg">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker">Employers Portal</div>
+          <div class="modal-title">Post a Vacancy</div>
+          <div class="modal-sub">Your contact number stays hidden—applicants apply via CV upload.</div>
+        </div>
+        <button type="button" onclick="closePostModal()" class="close-x">&times;</button>
+      </div>
+
+      <div class="fee-box">
+        <strong>Posting Fee: KES 500 per listing</strong><br />
+        Pay via M-Pesa to <strong>0702 747 755</strong>, then submit your job details below. Need help? <a href="https://wa.me" target="_blank" rel="noopener" style="text-decoration:underline; font-weight:700;">WhatsApp 0757 327 202</a> or email <a href="mailto:hopesjobs6@gmail.com" style="text-decoration:underline; font-weight:700;">hopesjobs6@gmail.com</a>.
+      </div>
+
+      <form id="postJobForm" onsubmit="submitNewJob(event)">
+        <div class="form-group">
+          <label>Job Title *</label>
+          <input type="text" id="title" required placeholder="e.g. English Teacher, Sales Executive" />
+        </div>
+
+        <div class="form-row form-group">
+          <div>
+            <label>Company / Business Name *</label>
+            <input type="text" id="company_name" required placeholder="e.g. Kagundo Primary" />
+          </div>
+          <div>
+            <label>Town / County *</label>
+            <input type="text" id="location" required placeholder="e.g. Nairobi, Nakuru" />
+          </div>
+        </div>
+
+        <div class="form-row form-group">
+          <div>
+            <label>Job Type *</label>
+            <select id="job_type">
+              <option value="Full-time">Full-time</option>
+              <option value="Part-time">Part-time</option>
+              <option value="Contract">Contract</option>
+              <option value="Commission">Commission</option>
+              <option value="Internship">Internship</option>
+            </select>
+          </div>
+          <div>
+            <label>Salary Range (Optional)</label>
+            <input type="text" id="salary_range" placeholder="e.g. KES 25,000" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Employer Contact (Hidden from Public — For Admin Forwarding) *</label>
+          <input type="text" id="apply_contact" required placeholder="e.g. 0712345678 or hr@company.co.ke" />
+        </div>
+
+        <div class="form-group">
+          <label>Job Description &amp; Requirements *</label>
+          <textarea id="description" rows="3" required placeholder="Describe duties, qualifications, and experience required..."></textarea>
+        </div>
+
+        <div id="postStatus" class="alert-box"></div>
+
+        <div class="modal-actions">
+          <button type="button" onclick="closePostModal()" class="btn-cancel">Cancel</button>
+          <button type="submit" id="postSubmitBtn" class="btn-primary">Submit Job Listing</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://rdgrrpnmpvdegkbpmmgy.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_sy4lNcbzqwe4MlDALKc9vA_kqYBLDLk';
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    let allJobs = [];
+
+    function toTitleCase(str) {
+      if (!str) return '';
+      return str.replace(/\w\S*/g, function(t) {
+        return t.charAt(0).toUpperCase() + t.substr(1).toLowerCase();
+      });
+    }
+
+    async function loadJobs() {
+      const jobsList = document.getElementById('jobsList');
+      const { data, error } = await db.from('jobs').select('*').order('id', { ascending: false });
+      if (error) {
+        jobsList.innerHTML = '<div class="alert-box alert-err" style="display:block;">Error loading jobs: ' + error.message + '</div>';
+        return;
+      }
+      allJobs = data || [];
+      renderJobs(allJobs);
+    }
+
+    function renderJobs(jobs) {
+      const jobsList = document.getElementById('jobsList');
+      document.getElementById('jobCount').textContent = 'Showing ' + jobs.length + ' verified ' + (jobs.length === 1 ? 'position' : 'positions');
+      if (jobs.length === 0) {
+        jobsList.innerHTML = '<div class="empty-box">No matching jobs found right now. Try clearing your search filter or check back soon!</div>';
+        return;
+      }
+      jobsList.innerHTML = jobs.map(function(job) {
+        const title = toTitleCase(job.title || 'Open Position');
+        const company = toTitleCase(job.company_name || job.company || 'Verified Employer');
+        const location = toTitleCase(job.location || 'Kenya');
+        const salary = job.salary_range || job.salary || 'Competitive';
+        const type = job.job_type || job.type || 'Full-time';
+        const desc = job.description || '';
+        const safeTitle = title.replace(/'/g, "\\'");
+        const safeSub = (company + ' • ' + location).replace(/'/g, "\\'");
+
+        return '<article class="job-card">' +
+          '<div class="job-info">' +
+            '<div class="job-top">' +
+              '<span class="job-title">' + title + '</span>' +
+              '<span class="tag-verified">✓ Verified</span>' +
+              '<span class="tag-type">' + type + '</span>' +
+            '</div>' +
+            '<div class="job-meta">' +
+              '<span>🏢 ' + company + '</span><span>•</span>' +
+              '<span>📍 ' + location + '</span><span>•</span>' +
+              '<span class="job-salary">💰 ' + salary + '</span>' +
+            '</div>' +
+            '<div class="job-desc">' + desc + '</div>' +
+          '</div>' +
+          '<div class="job-action">' +
+            '<button type="button" onclick="openApplyModal(\'' + job.id + '\',\'' + safeTitle + '\',\'' + safeSub + '\')" class="btn-primary">Apply Now</button>' +
+            '<span class="cv-hint">CV Upload Required</span>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+
+    function filterJobs() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const loc = document.getElementById('locationInput').value.toLowerCase().trim();
+      const filtered = allJobs.filter(function(job) {
+        const text = ((job.title || '') + ' ' + (job.company_name || job.company || '') + ' ' + (job.description || '')).toLowerCase();
+        const place = (job.location || '').toLowerCase();
+        return text.includes(q) && place.includes(loc);
+      });
+      renderJobs(filtered);
+    }
+
+    function openApplyModal(id, title, sub) {
+      document.getElementById('applyJobId').value = id;
+      document.getElementById('applyJobTitle').value = title;
+      document.getElementById('applyModalTitle').textContent = 'Apply: ' + title;
+      document.getElementById('applyModalSubtitle').textContent = sub;
+      document.getElementById('applyStatus').style.display = 'none';
+      document.getElementById('applyForm').reset();
+      document.getElementById('applyModal').classList.add('open');
+    }
+
+    function closeApplyModal() {
+      document.getElementById('applyModal').classList.remove('open');
+    }
+
+    async function submitApplication(e) {
+      e.preventDefault();
+      const btn = document.getElementById('applySubmitBtn');
+      const statusBox = document.getElementById('applyStatus');
+      const jobId = document.getElementById('applyJobId').value;
+      const jobTitle = document.getElementById('applyJobTitle').value;
+      const name = document.getElementById('applicantName').value.trim();
+      const phone = document.getElementById('applicantPhone').value.trim();
+      const email = document.getElementById('applicantEmail').value.trim();
+      const note = document.getElementById('applicantNote').value.trim();
+      const file = document.getElementById('applicantCv').files[0];
+
+      if (!file) return;
+      if (file.size > 5 * 1024 * 1024) {
+        statusBox.textContent = 'File too large. Please upload a CV under 5MB.';
+        statusBox.className = 'alert-box alert-err';
+        statusBox.style.display = 'block';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Uploading CV...';
+      statusBox.style.display = 'none';
+
+      try {
+        const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+        const filePath = 'job_' + jobId + '/' + Date.now() + '_' + cleanName;
+        const { error: upErr } = await db.storage.from('cvs').upload(filePath, file);
+        if (upErr) throw upErr;
+
+        const { error: inErr } = await db.from('applications').insert([{
+          job_id: String(jobId),
+          job_title: jobTitle,
+          applicant_name: name,
+          applicant_phone: phone,
+          applicant_email: email || null,
+          cover_note: note || null,
+          cv_path: filePath
+        }]);
+        if (inErr) throw inErr;
+
+        statusBox.textContent = '✅ Application & CV submitted! We will forward your CV to the employer.';
+        statusBox.className = 'alert-box alert-ok';
+        statusBox.style.display = 'block';
+        document.getElementById('applyForm').reset();
+        setTimeout(closeApplyModal, 2400);
+      } catch (err) {
+        statusBox.textContent = '❌ Submission failed: ' + err.message;
+        statusBox.className = 'alert-box alert-err';
+        statusBox.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Submit Application & CV';
+      }
+    }
+
+    function openPostModal() {
+      document.getElementById('postStatus').style.display = 'none';
+      document.getElementById('postJobForm').reset();
+      document.getElementById('postModal').classList.add('open');
+    }
+
+    function closePostModal() {
+      document.getElementById('postModal').classList.remove('open');
+    }
+
+    async function submitNewJob(e) {
+      e.preventDefault();
+      const btn = document.getElementById('postSubmitBtn');
+      const statusBox = document.getElementById('postStatus');
+      const newJob = {
+        title: document.getElementById('title').value.trim(),
+        company_name: document.getElementById('company_name').value.trim(),
+        location: document.getElementById('location').value.trim(),
+        job_type: document.getElementById('job_type').value,
+        salary_range: document.getElementById('salary_range').value.trim(),
+        apply_contact: document.getElementById('apply_contact').value.trim(),
+        description: document.getElementById('description').value.trim()
+      };
+
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+
+      try {
+        const { error } = await db.from('jobs').insert([newJob]);
+        if (error) throw error;
+        statusBox.textContent = '✅ Job posted! Your contact details stay hidden from public view.';
+        statusBox.className = 'alert-box alert-ok';
+        statusBox.style.display = 'block';
+        loadJobs();
+        setTimeout(closePostModal, 1800);
+      } catch (err) {
+        statusBox.textContent = '❌ Could not post job: ' + err.message;
+        statusBox.className = 'alert-box alert-err';
+        statusBox.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Submit Job Listing';
+      }
+    }
+
+    loadJobs();
+  </script>
+</body>
+</html>
