@@ -30,6 +30,7 @@
     .hero p { color: #d1fae5; font-size: 15px; max-width: 640px; margin: 0 auto 24px; }
     .search-box { background: #fff; padding: 8px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); display: flex; flex-wrap: wrap; gap: 8px; max-width: 760px; margin: 0 auto; }
     .search-box input { flex: 1; min-width: 180px; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 14px; font-size: 14px; color: #1e293b; outline: none; }
+    .search-box input:focus { border-color: #047857; }
     main { max-width: 980px; width: 100%; margin: 0 auto; padding: 36px 16px; flex: 1; }
     .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
     .section-head h3 { font-size: 20px; font-weight: 800; color: #0f172a; }
@@ -104,7 +105,7 @@
         <a href="#jobs-section">Browse Jobs</a>
         <a href="#about-section">How It Works</a>
         <a href="https://wa.me" target="_blank" rel="noopener" class="wa-link">WhatsApp Support</a>
-        <button onclick="openPostModal()" class="btn-primary">+ Post a Job</button>
+        <button type="button" onclick="openPostModal()" class="btn-primary">+ Post a Job</button>
       </nav>
     </div>
   </header>
