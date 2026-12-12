@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Desk | Jobs Hopes Kenya</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #f1f5f9; color: #1e293b; min-height: 100vh; }
+    header { background: #022c22; color: #fff; padding: 14px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    header h1 { font-size: 18px; font-weight: 800; }
+    .nav-btns { display: flex; gap: 10px; align-items: center; }
+    .btn { border: none; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; }
+    .btn-green { background: #047857; color: #fff; }
+    .btn-green:hover { background: #059669; }
+    .btn-wa { background: #16a34a; color: #fff; }
+    .btn-mail { background: #2563eb; color: #fff; }
+    .btn-red { background: #dc2626; color: #fff; }
+    .btn-light { background: #e2e8f0; color: #1e293b; }
+    .container { max-width: 1040px; margin: 28px auto; padding: 0 16px; }
+    .login-box { max-width: 400px; margin: 60px auto; background: #fff; padding: 28px; border-radius: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
+    .login-box h2 { font-size: 20px; margin-bottom: 6px; color: #0f172a; }
+    .login-box p { font-size: 13px; color: #64748b; margin-bottom: 18px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #334155; }
+    .field input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+    .tab-btn { padding: 10px 18px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; font-weight: 700; font-size: 14px; cursor: pointer; }
+    .tab-btn.active { background: #047857; color: #fff; border-color: #047857; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .card-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px; margin-bottom: 12px; }
+    .job-badge { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; font-size: 13px; }
+    .box-info { background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0; }
+    .box-emp { background: #fffbeb; padding: 12px; border-radius: 8px; border: 1px solid #fde68a; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .err { background: #fef2f2; color: #991b1b; padding: 10px; border-radius: 8px; font-size: 13px; margin-top: 10px; display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🛡️ Jobs Hopes Kenya — Admin Desk</h1>
+    <div class="nav-btns">
+      <a href="index.html" class="btn btn-light">← Public Site</a>
+      <button type="button" id="logoutBtn" onclick="logoutAdmin()" class="btn btn-red" style="display:none;">Log Out</button>
+    </div>
+  </header>
+
+  <div id="loginView" class="login-box">
+    <h2>Admin Sign In</h2>
+    <p>Log in with your Supabase admin email and password to manage CVs and jobs.</p>
+    <form onsubmit="loginAdmin(event)">
+      <div class="field">
+        <label>Admin Email</label>
+        <input type="email" id="adminEmail" value="hopesjobs6@gmail.com" required />
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="adminPass" required placeholder="Enter your admin password" />
+      </div>
+      <button type="submit" id="loginBtn" class="btn btn-green" style="width:100%; padding:11px;">Sign In to Dashboard</button>
+      <div id="loginErr" class="err"></div>
+    </form>
+  </div>
+
+  <div id="dashView" class="container" style="display:none;">
+    <div class="tabs">
+      <button type="button" id="tabApps" class="tab-btn active" onclick="switchTab('apps')">📄 Applications &amp; CVs (<span id="appCount">0</span>)</button>
+      <button type="button" id="tabJobs" class="tab-btn" onclick="switchTab('jobs')">💼 Posted Jobs (<span id="jobCount">0</span>)</button>
+      <button type="button" class="btn btn-light" onclick="loadAllData()">↻ Refresh</button>
+    </div>
+
+    <div id="appsContainer"></div>
+    <div id="jobsContainer" style="display:none;"></div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://rdgrrpnmpvdegkbpmmgy.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_sy4lNcbzqwe4MlDALKc9vA_kqYBLDLk';
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    let jobsMap = {};
+    let jobsList = [];
+    let appsList = [];
+
+    async function checkSession() {
+      const { data } = await db.auth.getSession();
+      if (data && data.session) {
+        showDashboard();
+      }
+    }
+
+    async function loginAdmin(e) {
+      e.preventDefault();
+      const btn = document.getElementById('loginBtn');
+      const errBox = document.getElementById('loginErr');
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+      errBox.style.display = 'none';
+
+      const email = document.getElementById('adminEmail').value.trim();
+      const password = document.getElementById('adminPass').value;
+
+      const { error } = await db.auth.signInWithPassword({ email, password });
+      btn.disabled = false;
+      btn.textContent = 'Sign In to Dashboard';
+
+      if (error) {
+        errBox.textContent = error.message;
+        errBox.style.display = 'block';
+        return;
+      }
+      showDashboard();
+    }
+
+    async function logoutAdmin() {
+      await db.auth.signOut();
+      document.getElementById('dashView').style.display = 'none';
+      document.getElementById('logoutBtn').style.display = 'none';
+      document.getElementById('loginView').style.display = 'block';
+    }
+
+    function showDashboard() {
+      document.getElementById('loginView').style.display = 'none';
+      document.getElementById('logoutBtn').style.display = 'inline-block';
+      document.getElementById('dashView').style.display = 'block';
+      loadAllData();
+    }
+
+    function switchTab(tab) {
+      document.getElementById('tabApps').classList.toggle('active', tab === 'apps');
+      document.getElementById('tabJobs').classList.toggle('active', tab === 'jobs');
+      document.getElementById('appsContainer').style.display = tab === 'apps' ? 'block' : 'none';
+      document.getElementById('jobsContainer').style.display = tab === 'jobs' ? 'block' : 'none';
+    }
+
+    async function loadAllData() {
+      const [jobsRes, appsRes] = await Promise.all([
+        db.from('jobs').select('*').order('id', { ascending: false }),
+        db.from('applications').select('*').order('created_at', { ascending: false })
+      ]);
+
+      jobsList = jobsRes.data || [];
+      appsList = appsRes.data || [];
+      jobsMap = {};
+      jobsList.forEach(function(j) { jobsMap[String(j.id)] = j; });
+
+      document.getElementById('appCount').textContent = appsList.length;
+      document.getElementById('jobCount').textContent = jobsList.length;
+
+      renderApplications();
+      renderJobs();
+    }
+
+    function formatWaLink(contact, text) {
+      const digits = (contact || '').replace(/\D/g, '');
+      if (digits.length < 9) return null;
+      const intl = digits.startsWith('0') ? '254' + digits.slice(1) : digits;
+      return 'https://wa.me/' + intl + '?text=' + encodeURIComponent(text);
+    }
+
+    function renderApplications() {
+      const box = document.getElementById('appsContainer');
+      if (appsList.length === 0) {
+        box.innerHTML = '<div class="card">No applications submitted yet.</div>';
+        return;
+      }
+
+      box.innerHTML = appsList.map(function(app) {
+        const job = jobsMap[String(app.job_id)] || {};
+        const empContact = job.apply_contact || 'Not saved on job';
+        const company = job.company_name || 'Employer';
+        const jobTitle = app.job_title || job.title || 'Open Position';
+        const dateStr = app.created_at ? new Date(app.created_at).toLocaleString() : '';
+
+        const msg = 'Hello ' + company + ', Jobs Hopes Kenya is forwarding an applicant for *' + jobTitle + '*:\n\n' +
+          'Name: ' + app.applicant_name + '\n' +
+          'Phone: ' + app.applicant_phone + '\n' +
+          (app.applicant_email ? 'Email: ' + app.applicant_email + '\n' : '') +
+          'Please find their CV attached.';
+
+        const waUrl = formatWaLink(empContact, msg);
+        const isEmail = empContact.includes('@');
+        const mailUrl = isEmail ? ('mailto:' + empContact + '?subject=' + encodeURIComponent('CV Application: ' + jobTitle + ' - ' + app.applicant_name) + '&body=' + encodeURIComponent(msg)) : null;
+
+        return '<div class="card">' +
+          '<div class="card-top">' +
+            '<div><strong>' + app.applicant_name + '</strong> <span style="color:#64748b;font-size:12px;">(' + dateStr + ')</span></div>' +
+            '<span class="job-badge">Applied for: ' + jobTitle + '</span>' +
+          '</div>' +
+          '<div class="grid-2">' +
+            '<div class="box-info">' +
+              '<strong>Applicant Details</strong><br />' +
+              'Phone: ' + app.applicant_phone + '<br />' +
+              'Email: ' + (app.applicant_email || 'N/A') + '<br />' +
+              'Note: ' + (app.cover_note || 'None') +
+            '</div>' +
+            '<div class="box-emp">' +
+              '<strong>Employer (Hidden from Public)</strong><br />' +
+              'Company: ' + company + '<br />' +
+              'Private Contact: <strong>' + empContact + '</strong>' +
+            '</div>' +
+          '</div>' +
+          '<div class="actions">' +
+            '<button type="button" class="btn btn-green" onclick="downloadCv(\'' + app.cv_path + '\')">⬇ 1. Download CV</button>' +
+            (waUrl ? '<a href="' + waUrl + '" target="_blank" rel="noopener" class="btn btn-wa">💬 2. Forward via WhatsApp</a>' : '') +
+            (mailUrl ? '<a href="' + mailUrl + '" class="btn btn-mail">✉️ 2. Forward via Email</a>' : '') +
+            '<button type="button" class="btn btn-red" onclick="deleteApp(\'' + app.id + '\')">Delete</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function renderJobs() {
+      const box = document.getElementById('jobsContainer');
+      if (jobsList.length === 0) {
+        box.innerHTML = '<div class="card">No jobs posted yet.</div>';
+        return;
+      }
+
+      box.innerHTML = jobsList.map(function(j) {
+        return '<div class="card">' +
+          '<div class="card-top">' +
+            '<div><strong>' + (j.title || '') + '</strong> — ' + (j.company_name || '') + ' (' + (j.location || '') + ')</div>' +
+            '<button type="button" class="btn btn-red" onclick="deleteJob(\'' + j.id + '\')">Delete Job</button>' +
+          '</div>' +
+          '<div style="font-size:13px;color:#475569;">' +
+            'Type: ' + (j.job_type || '') + ' | Salary: ' + (j.salary_range || 'N/A') + ' | <strong>Hidden Contact: ' + (j.apply_contact || 'None') + '</strong>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    async function downloadCv(path) {
+      const { data, error } = await db.storage.from('cvs').download(path);
+      if (error) {
+        alert('Download failed: ' + error.message);
+        return;
+      }
+      const url = URL.createObjectURL(data);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = path.split('/').pop() || 'applicant_cv.pdf';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    async function deleteApp(id) {
+      if (!confirm('Delete this application record?')) return;
+      await db.from('applications').delete().eq('id', id);
+      loadAllData();
+    }
+
+    async function deleteJob(id) {
+      if (!confirm('Remove this job listing from the website?')) return;
+      await db.from('jobs').delete().eq('id', id);
+      loadAllData();
+    }
+
+    checkSession();
+  </script>
+</body>
+</html>
