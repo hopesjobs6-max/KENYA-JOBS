@@ -5,179 +5,100 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jobs Hopes Kenya | Verified Jobs & Careers Across Kenya</title>
   <meta name="description" content="Find verified jobs across Nairobi, Nakuru, Mombasa, Kisumu, and all 47 counties in Kenya. Apply securely with your CV." />
-  <script src="https://tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23047857'/%3E%3Cpath d='M22 20v-4a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v4h8a4 4 0 0 1 4 4v22a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6V24a4 4 0 0 1 4-4h8zm4 0h12v-4H26v4z' fill='%23ffffff' fill-opacity='0.22'/%3E%3Cpath d='M20 34l8 8 16-18' stroke='%23ffffff' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='48' cy='16' r='5' fill='%23ef4444'/%3E%3C/svg%3E" />
+  <script src="https://jsdelivr.net"></script>
   <style>
-    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #1e293b; display: flex; flex-direction: column; min-height: 100vh; line-height: 1.5; }
+    a { text-decoration: none; color: inherit; }
+    .safety-bar { background: #022c22; color: #d1fae5; font-size: 12px; padding: 8px 16px; text-align: center; }
+    header { background: #ffffff; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 30; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .nav-wrap { max-width: 1100px; margin: 0 auto; padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-title { font-size: 20px; font-weight: 800; color: #0f172a; line-height: 1.1; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 11px; font-weight: 600; color: #047857; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 2px; }
+    nav { display: flex; align-items: center; gap: 18px; font-size: 14px; font-weight: 600; }
+    nav a { color: #475569; }
+    nav a:hover { color: #047857; }
+    .wa-link { color: #047857 !important; }
+    .btn-primary { background: #047857; color: #ffffff; border: none; padding: 10px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.15s; }
+    .btn-primary:hover { background: #065f46; }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .hero { background: linear-gradient(135deg, #065f46 0%, #047857 55%, #115e59 100%); color: #ffffff; padding: 52px 16px; text-align: center; }
+    .hero-inner { max-width: 820px; margin: 0 auto; }
+    .badge-pill { display: inline-block; background: rgba(6, 78, 59, 0.7); border: 1px solid rgba(167, 243, 208, 0.35); color: #d1fae5; font-size: 12px; font-weight: 600; padding: 5px 14px; border-radius: 999px; margin-bottom: 16px; }
+    .hero h2 { font-size: clamp(26px, 4vw, 38px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .hero p { color: #d1fae5; font-size: 15px; max-width: 640px; margin: 0 auto 28px; }
+    .search-box { background: #ffffff; padding: 8px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); display: flex; flex-wrap: wrap; gap: 8px; max-width: 760px; margin: 0 auto; }
+    .search-box input { flex: 1; min-width: 180px; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 14px; font-size: 14px; color: #1e293b; outline: none; }
+    .search-box input:focus { border-color: #047857; }
+    main { max-width: 980px; width: 100%; margin: 0 auto; padding: 36px 16px; flex: 1; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .section-head h3 { font-size: 20px; font-weight: 800; color: #0f172a; }
+    .section-head p { font-size: 13px; color: #64748b; }
+    .refresh-btn { background: none; border: none; color: #047857; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .jobs-grid { display: grid; gap: 16px; }
+    .job-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); transition: border-color 0.15s; }
+    .job-card:hover { border-color: #34d399; }
+    .job-info { flex: 1; min-width: 240px; }
+    .job-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .job-title { font-size: 18px; font-weight: 700; color: #0f172a; }
+    .tag-verified { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+    .tag-type { background: #f1f5f9; color: #334155; font-size: 11px; font-weight: 600; padding: 2px 10px; border-radius: 999px; }
+    .job-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; color: #475569; font-weight: 500; margin-bottom: 8px; }
+    .job-salary { color: #047857; font-weight: 700; }
+    .job-desc { font-size: 14px; color: #475569; }
+    .job-action { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .cv-hint { font-size: 11px; color: #94a3b8; }
+    .about-sec { background: #ffffff; border-top: 1px solid #e2e8f0; padding: 48px 16px; }
+    .about-grid { max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 28px; }
+    .about-grid h4 { font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+    .about-grid p { font-size: 14px; color: #475569; }
+    footer { background: #0f172a; color: #cbd5e1; padding: 40px 16px; font-size: 14px; }
+    .foot-top { max-width: 980px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; border-bottom: 1px solid #1e293b; padding-bottom: 24px; }
+    .foot-top h5 { color: #ffffff; font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .foot-links { font-size: 13px; color: #94a3b8; line-height: 1.8; }
+    .foot-links a { color: #34d399; }
+    .foot-bot { max-width: 980px; margin: 20px auto 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; color: #64748b; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    .modal-bg.open { display: flex; }
+    .modal-card { background: #ffffff; border-radius: 16px; max-width: 500px; width: 100%; padding: 24px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 40px rgba(0,0,0,0.25); }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid #f1f5f9; padding-bottom: 14px; margin-bottom: 16px; }
+    .modal-kicker { font-size: 11px; font-weight: 700; color: #047857; text-transform: uppercase; letter-spacing: 0.05em; }
+    .modal-title { font-size: 18px; font-weight: 800; color: #0f172a; }
+    .modal-sub { font-size: 12px; color: #64748b; }
+    .close-x { background: none; border: none; font-size: 26px; line-height: 1; color: #94a3b8; cursor: pointer; }
+    .form-group { margin-bottom: 14px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 520px) { .form-row { grid-template-columns: 1fr; } .job-action { width: 100%; align-items: stretch; } }
+    label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 4px; }
+    input[type="text"], input[type="tel"], input[type="email"], input[type="file"], select, textarea { width: 100%; border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px 12px; font-size: 14px; font-family: inherit; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #047857; }
+    .fee-box { background: #fffbeb; border-left: 4px solid #f59e0b; padding: 12px; border-radius: 0 8px 8px 0; font-size: 12px; color: #78350f; margin-bottom: 16px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+    .btn-cancel { background: #f1f5f9; color: #475569; border: none; padding: 10px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .alert-box { padding: 12px; border-radius: 8px; font-size: 13px; margin-top: 10px; }
+    .alert-err { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    .alert-ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .empty-box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 32px; text-align: center; color: #64748b; font-size: 14px; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+<body>
 
-  <!-- Top Safety Banner -->
-  <div class="bg-emerald-950 text-emerald-100 text-xs py-2 px-4 text-center">
+  <div class="safety-bar">
     🛡️ <strong>Job Seeker Safety Notice:</strong> Applying for jobs on Jobs Hopes Kenya is 100% FREE. Never pay any fee for interviews or job offers.
   </div>
 
-  <!-- Navigation Header -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-bold text-xl shadow">
-          JH
-        </div>
-        <div>
-          <h1 class="text-xl font-bold text-slate-900 leading-tight">Jobs Hopes Kenya</h1>
-          <p class="text-xs text-emerald-700 font-medium">Verified Kenyan Opportunities</p>
-        </div>
-      </div>
-
-      <nav class="flex items-center gap-3 sm:gap-6 text-sm font-medium">
-        <a href="#jobs-section" class="text-slate-600 hover:text-emerald-700 transition">Browse Jobs</a>
-        <a href="#about-section" class="text-slate-600 hover:text-emerald-700 transition hidden sm:inline">How It Works</a>
-        <a href="https://wa.me" target="_blank" rel="noopener" class="text-emerald-700 hover:text-emerald-800 font-semibold transition hidden md:inline">
-          WhatsApp Support
-        </a>
-        <button onclick="openPostModal()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 rounded-lg font-semibold shadow-sm transition cursor-pointer">
-          + Post a Job
-        </button>
-      </nav>
-    </div>
-  </header>
-
-  <!-- Hero & Search Section -->
-  <section class="bg-gradient-to-br from-emerald-800 via-emerald-700 to-teal-800 text-white py-14 px-4">
-    <div class="max-w-4xl mx-auto text-center">
-      <span class="inline-block bg-emerald-900/50 border border-emerald-400/30 text-emerald-100 text-xs font-semibold px-3 py-1 rounded-full mb-4">
-        🇰🇪 Connecting Verified Employers & Job Seekers Across Kenya
-      </span>
-      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3">
-        Find Your Next Job in Kenya — Safely & Fast
-      </h2>
-      <p class="text-emerald-100 text-sm sm:text-base max-w-2xl mx-auto mb-8">
-        Browse verified vacancies across all 47 counties. Submit your CV directly through our secure portal without exposing your personal details publicly.
-      </p>
-
-      <!-- Search & Filter Bar -->
-      <div class="bg-white p-2 rounded-xl shadow-lg max-w-3xl mx-auto flex flex-col sm:flex-row gap-2">
-        <input
-          type="text"
-          id="searchInput"
-          oninput="filterJobs()"
-          placeholder="Job title, company, or keyword (e.g. Teacher, Driver, Sales)..."
-          class="flex-1 px-4 py-3 text-slate-800 text-sm rounded-lg focus:outline-none"
-        />
-        <input
-          type="text"
-          id="locationInput"
-          oninput="filterJobs()"
-          placeholder="Town / County (e.g. Nairobi, Nakuru)..."
-          class="sm:w-56 px-4 py-3 text-slate-800 text-sm border-t sm:border-t-0 sm:border-l border-slate-200 rounded-lg focus:outline-none"
-        />
-        <button onclick="filterJobs()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-6 py-3 rounded-lg text-sm transition cursor-pointer">
-          Search
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Main Job Listings Section -->
-  <main id="jobs-section" class="max-w-5xl mx-auto px-4 py-10 flex-1 w-full">
-    <div class="flex items-center justify-between mb-6">
-      <div>
-        <h3 class="text-xl font-bold text-slate-900">Latest Open Positions</h3>
-        <p id="jobCount" class="text-sm text-slate-500">Loading verified jobs...</p>
-      </div>
-      <button onclick="loadJobs()" class="text-sm text-emerald-700 hover:underline font-medium cursor-pointer">
-        ↻ Refresh
-      </button>
-    </div>
-
-    <div id="jobsList" class="grid gap-4"></div>
-  </main>
-
-  <!-- About & Trust Section -->
-  <section id="about-section" class="bg-white border-t border-slate-200 py-12 px-4">
-    <div class="max-w-5xl mx-auto grid md:grid-cols-3 gap-8">
-      <div>
-        <h4 class="font-bold text-slate-900 mb-2">1. Browse Verified Roles</h4>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Every listing is reviewed for clarity. Filter by role or county to find legitimate opportunities near you.
-        </p>
-      </div>
-      <div>
-        <h4 class="font-bold text-slate-900 mb-2">2. Upload Your CV Securely</h4>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Click <strong>Apply Now</strong> on any job to attach your PDF or Word CV. Your files are stored privately and shared only with the hiring employer.
-        </p>
-      </div>
-      <div>
-        <h4 class="font-bold text-slate-900 mb-2">3. Employer Privacy Protected</h4>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Employers can post openings without publishing their private phone numbers online—we screen and forward qualified applications directly.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Official Footer -->
-  <footer class="bg-slate-900 text-slate-300 py-10 px-4 text-sm">
-    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row justify-between gap-6 border-b border-slate-800 pb-6">
-      <div>
-        <h5 class="text-white font-bold text-base mb-1">Jobs Hopes Kenya</h5>
-        <p class="text-slate-400 text-xs max-w-md">
-          Dedicated to connecting genuine Kenyan employers with hardworking talent across all 47 counties.
-        </p>
-      </div>
-      <div class="text-xs text-slate-400 space-y-1">
-        <p class="text-white font-semibold">Employer & Support Desk</p>
-        <p>WhatsApp Support: <a href="https://wa.me" target="_blank" rel="noopener" class="text-emerald-400 hover:underline">0757 327 202</a></p>
-        <p>Email: <a href="mailto:hopesjobs6@gmail.com" class="text-emerald-400 hover:underline">hopesjobs6@gmail.com</a></p>
-        <p>Location: Kenya</p>
-      </div>
-    </div>
-    <div class="max-w-5xl mx-auto pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
-      <p>© 2026 Jobs Hopes Kenya. All rights reserved.</p>
-      <p>Anti-Scam Policy: Applying for jobs on this platform is 100% free for job seekers.</p>
-    </div>
-  </footer>
-
-  <!-- APPLY / CV UPLOAD MODAL -->
-  <div id="applyModal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
-      <div class="flex justify-between items-start border-b border-slate-100 pb-4 mb-4">
-        <div>
-          <span class="text-xs font-semibold text-emerald-700 uppercase tracking-wider">Secure Application</span>
-          <h3 id="applyModalTitle" class="text-lg font-bold text-slate-900">Apply for Position</h3>
-          <p id="applyModalSubtitle" class="text-xs text-slate-500"></p>
-        </div>
-        <button onclick="closeApplyModal()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold leading-none cursor-pointer">&times;</button>
-      </div>
-
-      <form id="applyForm" onsubmit="submitApplication(event)" class="space-y-4">
-        <input type="hidden" id="applyJobId" />
-        <input type="hidden" id="applyJobTitle" />
-
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
-          <input type="text" id="applicantName" required placeholder="e.g. Jane Wanjiku" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
-        </div>
-
-        <div class="grid sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Phone / WhatsApp Number *</label>
-            <input type="tel" id="applicantPhone" required placeholder="e.g. 0712345678" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Email Address (Optional)</label>
-            <input type="email" id="applicantEmail" placeholder="e.g. jane@email.com" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Upload Your CV (PDF or Word) *</label>
-          <input type="file" id="applicantCv" required accept=".pdf,.doc,.docx" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-slate-50 file:mr-3 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-emerald-700 file:text-white hover:file:bg-emerald-800" />
-          <p class="text-[11px] text-slate-400 mt-1">Accepted formats: PDF, DOC, DOCX (Max 5MB). Kept strictly confidential.</p>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Short Cover Note (Optional)</label>
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand">
+        <!-- Unique Custom SVG Logo: Jobs Hopes Kenya -->
+        <svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org" aria-label="Jobs Hopes Kenya Logo">
+          <defs>
+            <linearGradient id="jhkGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#065f46"/>
+              <stop offset="100%" stop-color="#059669"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#jhkGrad)"/>
+          <path d="M23 20V16C23 13.7909 24.7909 12 27 12H37C39.2091 12 41 13.7909 41 16V20H49C51.2091 20 53 21.7909 53 24V46C53 49.3137 50.3137 52 47 52H17C13.6863 52 11 49.3137 11 46V24C11 21.7909 12.7909 20 15 20H23ZM27 20H37V16H27V20Z" fill="#ffffff" fill-opacity="0.18"/>
