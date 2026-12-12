@@ -3,362 +3,181 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jobs in Kenya — Find & Post Jobs</title>
+  <title>Jobs Hopes Kenya | Verified Jobs & Careers Across Kenya</title>
+  <meta name="description" content="Find verified jobs across Nairobi, Nakuru, Mombasa, Kisumu, and all 47 counties in Kenya. Apply securely with your CV." />
+  <script src="https://tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    :root {
-      --primary: #0f776e;
-      --primary-dark: #115e59;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-    header {
-      background: var(--primary);
-      color: #fff;
-      padding: 2rem 1rem;
-      text-align: center;
-    }
-    header h1 { font-size: 1.85rem; margin-bottom: 0.4rem; }
-    header p { opacity: 0.92; font-size: 1rem; }
-    .container {
-      max-width: 960px;
-      margin: 1.5rem auto;
-      padding: 0 1rem;
-    }
-    .tabs {
-      display: flex;
-      gap: 0.75rem;
-      margin-bottom: 1.5rem;
-    }
-    .tab-btn {
-      flex: 1;
-      padding: 0.85rem;
-      border: 2px solid var(--primary);
-      background: #fff;
-      color: var(--primary);
-      font-weight: 600;
-      font-size: 1rem;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-    }
-    .search-bar {
-      width: 100%;
-      padding: 0.85rem 1rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 1rem;
-      margin-bottom: 1.25rem;
-    }
-    .job-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.25rem;
-      margin-bottom: 1rem;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-    }
-    .job-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.5rem;
-    }
-    .job-title { font-size: 1.2rem; font-weight: 700; color: var(--primary-dark); }
-    .badge {
-      background: #ccfbf1;
-      color: var(--primary-dark);
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-    .job-meta {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 0.75rem;
-    }
-    .job-desc {
-      font-size: 0.95rem;
-      margin-bottom: 1rem;
-      white-space: pre-line;
-    }
-    .apply-box {
-      background: #f1f5f9;
-      padding: 0.65rem 0.9rem;
-      border-radius: 6px;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-    .form-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.5rem;
-    }
-    .payment-notice {
-      background: #fef3c7;
-      border-left: 4px solid #d97706;
-      padding: 1rem;
-      margin-bottom: 1.25rem;
-      border-radius: 6px;
-      font-size: 0.92rem;
-    }
-    .form-group { margin-bottom: 1rem; }
-    label {
-      display: block;
-      font-weight: 600;
-      margin-bottom: 0.35rem;
-      font-size: 0.92rem;
-    }
-    input, select, textarea {
-      width: 100%;
-      padding: 0.75rem;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 1rem;
-      font-family: inherit;
-    }
-    textarea { min-height: 110px; resize: vertical; }
-    .submit-btn {
-      width: 100%;
-      padding: 0.95rem;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      font-size: 1.05rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .submit-btn:hover { background: var(--primary-dark); }
-    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .status-msg {
-      margin-top: 1rem;
-      font-weight: 600;
-      text-align: center;
-    }
-    .success { color: #15803d; }
-    .error { color: #b91c1c; }
-    .hidden { display: none; }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
   </style>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
 
-  <header>
-    <h1>Jobs in Kenya</h1>
-    <p>Connecting verified employers with job seekers across Kenya</p>
-  </header>
-
-  <div class="container">
-    <div class="tabs">
-      <button class="tab-btn active" id="tabBrowse" onclick="switchTab('browse')">Browse Jobs</button>
-      <button class="tab-btn" id="tabPost" onclick="switchTab('post')">Post a Job (Employers)</button>
-    </div>
-
-    <div id="browseSection">
-      <input
-        type="text"
-        id="searchInput"
-        class="search-bar"
-        placeholder="Search by job title, company, or town (e.g. Nairobi, Nakuru, Editor)..."
-        oninput="filterJobs()"
-      />
-      <div id="jobsList">Loading available jobs...</div>
-    </div>
-
-    <div id="postSection" class="hidden">
-      <div class="form-card">
-        <div class="payment-notice">
-          <strong>Posting Fee: KES 500 per listing</strong><br />
-          Pay via M-Pesa to <strong>0702747755</strong>, then submit your job details below. Your listing will go live immediately once payment is verified.
-        </div>
-
-        <form id="jobForm">
-          <div class="form-group">
-            <label for="title">Job Title *</label>
-            <input type="text" id="title" required placeholder="e.g. Sales Executive, Accountant, Driver" />
-          </div>
-
-          <div class="form-group">
-            <label for="company_name">Company / Business Name *</label>
-            <input type="text" id="company_name" required placeholder="e.g. Kimaburi Company Limited" />
-          </div>
-
-          <div class="form-group">
-            <label for="location">Town / County *</label>
-            <input type="text" id="location" required placeholder="e.g. Nairobi, Nakuru, Mombasa, Remote" />
-          </div>
-
-          <div class="form-group">
-            <label for="job_type">Job Type *</label>
-            <select id="job_type" required>
-              <option value="Full-time">Full-time</option>
-              <option value="Part-time">Part-time</option>
-              <option value="Contract">Contract</option>
-              <option value="Internship">Internship</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="salary_range">Salary Range (Optional)</label>
-            <input type="text" id="salary_range" placeholder="e.g. KES 35,000 - 50,000" />
-          </div>
-
-          <div class="form-group">
-            <label for="description">Job Description & Requirements *</label>
-            <textarea id="description" required placeholder="Describe key duties, qualifications, and experience required..."></textarea>
-          </div>
-
-          <div class="form-group">
-            <label for="apply_contact">How to Apply (Email, Phone, or Application Link) *</label>
-            <input type="text" id="apply_contact" required placeholder="e.g. hr@company.co.ke or WhatsApp 07XX XXX XXX" />
-          </div>
-
-          <button type="submit" id="submitBtn" class="submit-btn">Submit Job Listing</button>
-          <div id="formStatus" class="status-msg"></div>
-        </form>
-      </div>
-    </div>
+  <!-- Top Safety Banner -->
+  <div class="bg-emerald-950 text-emerald-100 text-xs py-2 px-4 text-center">
+    🛡️ <strong>Job Seeker Safety Notice:</strong> Applying for jobs on Jobs Hopes Kenya is 100% FREE. Never pay any fee for interviews or job offers.
   </div>
 
-  <script>
-    const SUPABASE_URL = 'https://rdgrrpnmpvdegkbpmmgy.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_sy4lNcbzqwe4MlDALKc9vA_kqYBLDLk';
-    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  <!-- Navigation Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-bold text-xl shadow">
+          JH
+        </div>
+        <div>
+          <h1 class="text-xl font-bold text-slate-900 leading-tight">Jobs Hopes Kenya</h1>
+          <p class="text-xs text-emerald-700 font-medium">Verified Kenyan Opportunities</p>
+        </div>
+      </div>
 
-    let allJobs = [];
+      <nav class="flex items-center gap-3 sm:gap-6 text-sm font-medium">
+        <a href="#jobs-section" class="text-slate-600 hover:text-emerald-700 transition">Browse Jobs</a>
+        <a href="#about-section" class="text-slate-600 hover:text-emerald-700 transition hidden sm:inline">How It Works</a>
+        <a href="https://wa.me" target="_blank" rel="noopener" class="text-emerald-700 hover:text-emerald-800 transition hidden md:inline">
+          WhatsApp Support
+        </a>
+        <button onclick="openPostModal()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 rounded-lg font-semibold shadow-sm transition cursor-pointer">
+          + Post a Job
+        </button>
+      </nav>
+    </div>
+  </header>
 
-    function switchTab(tab) {
-      const browseSection = document.getElementById('browseSection');
-      const postSection = document.getElementById('postSection');
-      const tabBrowse = document.getElementById('tabBrowse');
-      const tabPost = document.getElementById('tabPost');
+  <!-- Hero & Search Section -->
+  <section class="bg-gradient-to-br from-emerald-800 via-emerald-700 to-teal-800 text-white py-14 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <span class="inline-block bg-emerald-900/50 border border-emerald-400/30 text-emerald-100 text-xs font-semibold px-3 py-1 rounded-full mb-4">
+        🇰🇪 Connecting Verified Employers & Job Seekers Across Kenya
+      </span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3">
+        Find Your Next Job in Kenya — Safely & Fast
+      </h2>
+      <p class="text-emerald-100 text-sm sm:text-base max-w-2xl mx-auto mb-8">
+        Browse verified vacancies across all 47 counties. Submit your CV directly through our secure portal without exposing your personal details publicly.
+      </p>
 
-      if (tab === 'browse') {
-        browseSection.classList.remove('hidden');
-        postSection.classList.add('hidden');
-        tabBrowse.classList.add('active');
-        tabPost.classList.remove('active');
-      } else {
-        browseSection.classList.add('hidden');
-        postSection.classList.remove('hidden');
-        tabBrowse.classList.remove('active');
-        tabPost.classList.add('active');
-      }
-    }
+      <!-- Search & Filter Bar -->
+      <div class="bg-white p-2 rounded-xl shadow-lg max-w-3xl mx-auto flex flex-col sm:flex-row gap-2">
+        <input
+          type="text"
+          id="searchInput"
+          oninput="filterJobs()"
+          placeholder="Job title, company, or keyword (e.g. Teacher, Driver, Sales)..."
+          class="flex-1 px-4 py-3 text-slate-800 text-sm rounded-lg focus:outline-none"
+        />
+        <input
+          type="text"
+          id="locationInput"
+          oninput="filterJobs()"
+          placeholder="Town / County (e.g. Nairobi, Nakuru)..."
+          class="sm:w-56 px-4 py-3 text-slate-800 text-sm border-t sm:border-t-0 sm:border-l border-slate-200 rounded-lg focus:outline-none"
+        />
+        <button onclick="filterJobs()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-6 py-3 rounded-lg text-sm transition cursor-pointer">
+          Search
+        </button>
+      </div>
+    </div>
+  </section>
 
-    async function loadJobs() {
-      const listEl = document.getElementById('jobsList');
-      const { data, error } = await db
-        .from('jobs')
-        .select('*')
-        .eq('is_approved', true)
-        .order('created_at', { ascending: false });
+  <!-- Main Job Listings Section -->
+  <main id="jobs-section" class="max-w-5xl mx-auto px-4 py-10 flex-1 w-full">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h3 class="text-xl font-bold text-slate-900">Latest Open Positions</h3>
+        <p id="jobCount" class="text-sm text-slate-500">Loading verified jobs...</p>
+      </div>
+      <button onclick="loadJobs()" class="text-sm text-emerald-700 hover:underline font-medium cursor-pointer">
+        ↻ Refresh
+      </button>
+    </div>
 
-      if (error) {
-        listEl.innerHTML = '<p class="error">Error loading jobs: ' + escapeHtml(error.message) + '</p>';
-        return;
-      }
+    <div id="jobsList" class="grid gap-4"></div>
+  </main>
 
-      allJobs = data || [];
-      renderJobs(allJobs);
-    }
+  <!-- About & Trust Section -->
+  <section id="about-section" class="bg-white border-t border-slate-200 py-12 px-4">
+    <div class="max-w-5xl mx-auto grid md:grid-cols-3 gap-8">
+      <div>
+        <h4 class="font-bold text-slate-900 mb-2">1. Browse Verified Roles</h4>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Every listing is reviewed for clarity. Filter by role or county to find legitimate opportunities near you.
+        </p>
+      </div>
+      <div>
+        <h4 class="font-bold text-slate-900 mb-2">2. Upload Your CV Securely</h4>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Click <strong>Apply Now</strong> on any job to attach your PDF or Word CV. Your files are stored privately and shared only with the hiring employer.
+        </p>
+      </div>
+      <div>
+        <h4 class="font-bold text-slate-900 mb-2">3. Employer Privacy Protected</h4>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Employers can post openings without publishing their private phone numbers online—we screen and forward qualified applications directly.
+        </p>
+      </div>
+    </div>
+  </section>
 
-    function renderJobs(jobs) {
-      const listEl = document.getElementById('jobsList');
-      if (!jobs.length) {
-        listEl.innerHTML = '<p>No approved jobs posted yet. Check back soon!</p>';
-        return;
-      }
+  <!-- Official Footer -->
+  <footer class="bg-slate-900 text-slate-300 py-10 px-4 text-sm">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row justify-between gap-6 border-b border-slate-800 pb-6">
+      <div>
+        <h5 class="text-white font-bold text-base mb-1">Jobs Hopes Kenya</h5>
+        <p class="text-slate-400 text-xs max-w-md">
+          Dedicated to connecting genuine Kenyan employers with hardworking talent across all 47 counties.
+        </p>
+      </div>
+      <div class="text-xs text-slate-400 space-y-1">
+        <p class="text-white font-semibold">Employer & Support Desk</p>
+        <p>WhatsApp / M-Pesa Desk: <a href="https://wa.me" target="_blank" rel="noopener" class="text-emerald-400 hover:underline">0702 747 755</a></p>
+        <p>Email: hopesjobs6@gmail.com</p>
+        <p>Location: Kenya</p>
+      </div>
+    </div>
+    <div class="max-w-5xl mx-auto pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
+      <p>© 2026 Jobs Hopes Kenya. All rights reserved.</p>
+      <p>Anti-Scam Policy: Applying for jobs on this platform is 100% free for job seekers.</p>
+    </div>
+  </footer>
 
-      listEl.innerHTML = jobs.map(function(job) {
-        return '<div class="job-card">' +
-          '<div class="job-header">' +
-            '<div class="job-title">' + escapeHtml(job.title) + '</div>' +
-            '<span class="badge">' + escapeHtml(job.job_type) + '</span>' +
-          '</div>' +
-          '<div class="job-meta">' +
-            '<strong>' + escapeHtml(job.company_name) + '</strong> &bull; ' + escapeHtml(job.location) +
-            (job.salary_range ? ' &bull; ' + escapeHtml(job.salary_range) : '') +
-          '</div>' +
-          '<div class="job-desc">' + escapeHtml(job.description) + '</div>' +
-          '<div class="apply-box">How to Apply: ' + escapeHtml(job.apply_contact) + '</div>' +
-        '</div>';
-      }).join('');
-    }
+  <!-- APPLY / CV UPLOAD MODAL -->
+  <div id="applyModal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-start border-b border-slate-100 pb-4 mb-4">
+        <div>
+          <span class="text-xs font-semibold text-emerald-700 uppercase tracking-wider">Secure Application</span>
+          <h3 id="applyModalTitle" class="text-lg font-bold text-slate-900">Apply for Position</h3>
+          <p id="applyModalSubtitle" class="text-xs text-slate-500"></p>
+        </div>
+        <button onclick="closeApplyModal()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold leading-none cursor-pointer">&times;</button>
+      </div>
 
-    function filterJobs() {
-      const query = document.getElementById('searchInput').value.toLowerCase().trim();
-      const filtered = allJobs.filter(function(job) {
-        return (job.title || '').toLowerCase().includes(query) ||
-          (job.company_name || '').toLowerCase().includes(query) ||
-          (job.location || '').toLowerCase().includes(query) ||
-        (job.description || '').toLowerCase().includes(query);
-      });
-      renderJobs(filtered);
-    }
+      <form id="applyForm" onsubmit="submitApplication(event)" class="space-y-4">
+        <input type="hidden" id="applyJobId" />
+        <input type="hidden" id="applyJobTitle" />
 
-    document.getElementById('jobForm').addEventListener('submit', async function(e) {
-      e.preventDefault();
-      const btn = document.getElementById('submitBtn');
-      const status = document.getElementById('formStatus');
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
+          <input type="text" id="applicantName" required placeholder="e.g. Jane Wanjiku" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+        </div>
 
-      btn.disabled = true;
-      btn.textContent = 'Submitting...';
-      status.textContent = '';
-      status.className = 'status-msg';
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Phone / WhatsApp Number *</label>
+            <input type="tel" id="applicantPhone" required placeholder="e.g. 0712345678" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Email Address (Optional)</label>
+            <input type="email" id="applicantEmail" placeholder="e.g. jane@email.com" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+          </div>
+        </div>
 
-      const newJob = {
-        title: document.getElementById('title').value.trim(),
-        company_name: document.getElementById('company_name').value.trim(),
-        location: document.getElementById('location').value.trim(),
-        job_type: document.getElementById('job_type').value,
-        salary_range: document.getElementById('salary_range').value.trim() || null,
-        description: document.getElementById('description').value.trim(),
-        apply_contact: document.getElementById('apply_contact').value.trim(),
-        is_approved: false
-      };
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Upload Your CV (PDF or Word) *</label>
+          <input type="file" id="applicantCv" required accept=".pdf,.doc,.docx" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-slate-50 file:mr-3 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-emerald-700 file:text-white hover:file:bg-emerald-800" />
+          <p class="text-[11px] text-slate-400 mt-1">Accepted formats: PDF, DOC, DOCX (Max 5MB). Kept strictly confidential.</p>
+        </div>
 
-      const { error } = await db.from('jobs').insert([newJob]);
-
-      btn.disabled = false;
-      btn.textContent = 'Submit Job Listing';
-
-      if (error) {
-        status.textContent = 'Submission failed: ' + error.message;
-        status.classList.add('error');
-      } else {
-        status.textContent = 'Job submitted! Complete your M-Pesa payment and it will go live once verified.';
-        status.classList.add('success');
-        document.getElementById('jobForm').reset();
-      }
-    });
-
-    function escapeHtml(text) {
-      const div = document.createElement('div');
-      div.textContent = text || '';
-      return div.innerHTML;
-    }
-
-    loadJobs();
-  </script>
-</body>
-</html>
-
-          
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Short Cover Note (Optional)</label>
